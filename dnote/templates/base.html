@@ -1,7 +1,7 @@
 <!doctype html>
 <html>
     <head>
-        <title>{% block title %}{% endblock %}</title>
+        <title>End Point {% block title %}{% endblock %}</title>
         <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
         <meta http-equiv="Pragma" content="no-cache" />
         <meta http-equiv="Expires" content="0" />
@@ -16,6 +16,7 @@
     </head>
     <body>
         <div id="header">
+          <div style="width: 100%; background-color: #2f2e2f;"><a href="https://www.endpoint.com/" target="_blank"><img src="/static/img/brand.png" height="51" alt="End Point" /></a> <h1 style="display: inline-block; margin: 10px 30px 30px 30px; color: #fefefe; float: right;">Self-destructing encrypted notes</h1></div>
             <ul id="nav">
                 <li><a href="{{ url_for('index') }}">New Note</a></li>
                 <li><a href="{{ url_for('security') }}">Security</a></li>
