@@ -16,7 +16,14 @@
     </head>
     <body>
         <div id="header">
-          <div style="width: 100%; background-color: #2f2e2f;"><a href="https://www.endpointdev.com/" target="_blank"><img src="/static/img/brand.png" height="51" alt="End Point Dev" /></a> <h1 style="display: inline-block; margin: 10px 30px 30px 30px; color: #fefefe; float: right;">Self-destructing encrypted notes</h1></div>
+            <div>
+                <a href="https://www.endpointdev.com/" target="_blank">
+                    <img id="logo-image" src="/static/img/brand.png" alt="End Point Dev" />
+                </a>
+                <h1>
+                    Self-destructing encrypted notes
+                </h1>
+            </div>
             <ul id="nav">
                 <li><a href="{{ url_for('index') }}">New Note</a></li>
                 <li><a href="{{ url_for('security') }}">Security</a></li>

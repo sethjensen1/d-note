@@ -28,9 +28,27 @@ h1 {
     margin: 0 20px;
 }
 
-#header {
-    padding-top: 15px;
-    position: relative;
+#header > div {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    background-color: #2f2e2f;
+}
+
+#header > div a {
+    height: 51px;
+    padding: 0 1rem;
+}
+
+#logo-image {
+    height: 100%;
+}
+
+#header h1 {
+    color: #fefefe;
+    padding: 0 1rem;
 }
 
 #nav {
