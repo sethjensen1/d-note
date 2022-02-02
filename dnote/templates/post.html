@@ -20,9 +20,9 @@
     <p>If you submitted this note in error, you can <a href="{{ url_for('fetch_url', random_url=random, _external=True) }}">destroy the note here</a></li>.</p>
     <p>
         <button
-            onclick="navigator.clipboard.writeText('Your URL: {{ url_for('fetch_url', random_url=random, _external=True) }}\nYour passphrase: {{ passphrase }}')"
+            onclick="navigator.clipboard.writeText('Your URL: {{ url_for('fetch_url', random_url=random, _external=True) }}\nYour passphrase: {{ passphrase }}\n\n')"
         >
-            Copy instructions
+            Copy instructions to clipboard
         </button>
     </p>
     <p><b>Your private url:</b>
