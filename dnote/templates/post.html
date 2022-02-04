@@ -1,15 +1,32 @@
 {% extends "base.html" %}
 {% block title %}Note Created{% endblock %}
 {% block head %}
-<script type="application/javascript" src="{{ url_for('index')
-    }}static/js/qrcode-min.js"></script>
-<script type="application/javascript">
-    window.onload = function () {
-        var secret = document.getElementById('note');
-        secret.focus();
-        secret.select();
-    }
-</script>
+    <script type="application/javascript" src="{{ url_for('index') }}static/js/qrcode-min.js"></script>
+    <script type="application/javascript">
+        window.onload = function() {
+            var secret = document.getElementById('note');
+            if (!secret) {
+                return;
+            }
+            secret.focus();
+            secret.select();
+        }
+        window.copy = function() {
+            navigator.clipboard.writeText(
+`Your URL: {{ url_for('fetch_url', random_url=random, _external=True) }}
+Your passphrase: {{ passphrase }}
+
+`
+            );
+            document.getElementById('copy-button').innerHTML = '✓';
+            document.getElementById('copy-notification').classList.add('visible');
+            clearTimeout(window.hideNotificationTimeout);
+            window.hideNotificationTimeout = setTimeout(function() {
+                document.getElementById('copy-button').innerHTML = 'Copy instructions to clipboard';
+                document.getElementById('copy-notification').classList.remove('visible');
+            }, 3000);
+        }
+    </script>
 {% endblock %}
 {% block destroy %}
 <span class="nav"><a class="destroy" href="{{ url_for('fetch_url', random_url=random, _external=True) }}">Destroy
@@ -20,10 +37,14 @@
     <p>If you submitted this note in error, you can <a href="{{ url_for('fetch_url', random_url=random, _external=True) }}">destroy the note here</a></li>.</p>
     <p>
         <button
-            onclick="navigator.clipboard.writeText('Your URL: {{ url_for('fetch_url', random_url=random, _external=True) }}\nYour passphrase: {{ passphrase }}\n\n')"
+            id="copy-button"
+            onclick="window.copy()"
         >
             Copy instructions to clipboard
         </button>
+        <span id="copy-notification">
+            Copied!
+        </span>
     </p>
     <p><b>Your private url:</b>
         <span class="mono">{{ url_for('fetch_url', random_url=random, _external=True) }}</span>
